@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como receber todo dia as vagas novas das empresas que você acompanha (sem programar)</title><meta name="description" content="Monitore os sites de carreira das suas empresas-alvo, seja Greenhouse, Lever, Workday ou outros 14 sistemas, e receba só as vagas novas de cada dia.">
+<link rel="canonical" href="https://jplimpeza.com/pt/guias/vagas-empresas-alvo.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/vagas-empresas-alvo.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/vagas-empresas-alvo-en.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/vagas-empresas-alvo-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../pt/">Camargo Data</a>
+<nav class="nav" aria-label="Navegação"><a href="../../pt/#catalogo">Catálogo</a><a href="../../pt/#guias">Guias</a><a class="lang" href="../../en/guides/vagas-empresas-alvo-en.html" hreflang="en">English</a></nav></header>
+<main><article class="prose"><h1>Como receber todo dia as vagas novas das empresas que você acompanha (sem programar)</h1><h3>O problema</h3>
+<p>Você tem uma lista de empresas que importam: clientes para quem recruta, contas para quem vende, concorrentes que acompanha. As vagas abertas delas ficam em sites de carreira de sistemas diferentes (Greenhouse, Lever, Workday, Ashby, SmartRecruiters e outros). Conferir 30 páginas de carreira toda semana à mão é lento, e os portais de vagas perdem posições ou mostram com dias de atraso.</p>
+<h3>A solução em cinco minutos</h3>
+<p>O <a href="https://jplimpeza.com/pt/actors/ats-jobs.html">Vagas dos sites de carreira</a> lê o feed público de 17 sistemas de recrutamento (ATS) e devolve todas as vagas num formato só. Ele roda na <a href="https://apify.com/joaocamargo/company-jobs-feed">Apify Store</a>.</p>
+<ol>
+<li>Abra o Actor e clique em <strong>Try for free</strong>.</li>
+<li>Cole os links das páginas de carreira das suas empresas, um por linha. Também vale a forma curta <code>sistema:empresa</code>:</li>
+</ol>
+<pre><code>{ &quot;companies&quot;: [&quot;greenhouse:stripe&quot;, &quot;https://jobs.lever.co/spotify&quot;, &quot;https://nvidia.wd5.myworkdayjobs.com/External&quot;], &quot;keywords&quot;: [&quot;sales&quot;, &quot;vendas&quot;], &quot;onlyNew&quot;: true, &quot;monitorId&quot;: &quot;contas-alvo&quot; }</code></pre>
+<ol>
+<li>Rode uma vez. A primeira execução monta a base.</li>
+<li>Em <strong>Schedules</strong>, agende uma execução por dia. Daí em diante você recebe só as vagas que apareceram desde a última execução.</li>
+<li>Em <strong>Integrations</strong>, mande o resultado para Google Sheets, Slack, e-mail ou webhook.</li>
+</ol>
+<p>Cada vaga vem com empresa, cargo, departamento, local, se é remota, faixa salarial quando a empresa publica, data de publicação e link para se candidatar.</p>
+<h3>Variações úteis</h3>
+<ul>
+<li><strong>Sinal de contratação para vendas:</strong> ligue <code>reportClosed</code> para ver também as vagas que sumiram, um indício de posição preenchida ou de congelamento de contratações.</li>
+<li><strong>Só vagas remotas:</strong> <code>&quot;remoteOnly&quot;: true</code>.</li>
+<li><strong>Um país:</strong> <code>&quot;locations&quot;: [&quot;Brazil&quot;, &quot;São Paulo&quot;]</code>.</li>
+<li><strong>Só vagas recentes:</strong> <code>&quot;postedWithinDays&quot;: 3</code>.</li>
+<li><strong>Várias listas:</strong> use um <code>monitorId</code> por cliente ou segmento. Cada um guarda a sua memória.</li>
+</ul>
+<h3>Sistemas suportados</h3>
+<p>Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Recruitee, Teamtailor, Personio, BambooHR, Breezy HR, Rippling, Oracle Recruiting Cloud, Gem, JOIN, JazzHR, Jobvite e Pinpoint. A ajuda do campo de entrada mostra um exemplo de link de cada um.</p>
+<h3>Quanto custa</h3>
+<p>Você paga por vaga entregue (veja a aba Pricing). No modo monitor, vaga que você já recebeu não é cobrada de novo. Dá para limitar o gasto de cada execução.</p>
+<h3>Limites</h3>
+<p>O Actor lê só sites de carreira públicos. Ele não faz login, não se candidata e não lê LinkedIn nem portais de vagas. Alguns sistemas não publicam data ou descrição no feed público. Nesses casos, esses campos ficam vazios. Sem dados pessoais: nome e e-mail de recrutadores não são entregues.</p></article></main>
+<footer>Dados públicos oficiais e de empresas. Sem dados pessoais. Execute na Apify, pague por uso. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

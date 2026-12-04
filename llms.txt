@@ -12,12 +12,12 @@ Open tenders and government contracts, straight from official sources.
 
 ### Brazil open tenders (PNCP)
 
-Searches open calls on Brazil's national procurement portal (PNCP) by keyword, state, procurement method and value. In monitor mode each run returns only notices you haven't seen, optionally with line items and unit prices.
+Searches open calls on Brazil's national procurement portal (PNCP) by keyword, state, procurement method and value. In monitor mode each run returns only notices you haven't seen, optionally with line items and unit prices. Optionally, it alerts you when a notice you already received gets a new deadline, a new value or description, or is revoked, annulled or suspended, showing before and after.
 
 - Coverage: Brazil, all levels of government
 - Price: US$2.00 per 1,000 results (pay per result, no subscription)
 - Returns: Title and description; Buyer, city and state; Procurement method; Estimated value; Bid deadline; Notice link
-- Use cases: Daily alert for tenders in your segment; Spreadsheet of calls with deadline and estimated value; Line items and unit prices to build a bid
+- Use cases: Daily alert for tenders in your segment; Alerts for extended, amended or revoked notices; Spreadsheet of calls with deadline and estimated value; Line items and unit prices to build a bid
 - Apify Store: https://apify.com/joaocamargo/pncp-apify
 - Page: https://jplimpeza.com/en/actors/pncp-licitacoes.html (Portuguese: https://jplimpeza.com/pt/actors/pncp-licitacoes.html)
 - API (synchronous, returns the items): POST https://api.apify.com/v2/acts/joaocamargo~pncp-apify/run-sync-get-dataset-items with the JSON input in the body and an Apify token

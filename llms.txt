@@ -106,7 +106,7 @@ Job postings from company career sites.
 
 Give it companies (your company's own careers page, an ATS link or ats:company) and get open jobs in one schema, with salary when published, filters for keyword, location and remote, and a monitor mode that reports new and closed jobs.
 
-- Coverage: Global (Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Recruitee, Teamtailor, Personio, BambooHR, Breezy HR, Rippling, Oracle Recruiting Cloud, Gem, JOIN, JazzHR, Jobvite, Pinpoint, Taleo Business Edition, Taleo Enterprise, Workable)
+- Coverage: Global (Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Recruitee, Teamtailor, Personio, BambooHR, Breezy HR, Rippling, Oracle Recruiting Cloud, Gem, JOIN, JazzHR, Jobvite, Pinpoint, Taleo Business Edition, Taleo Enterprise, Workable, JobScore)
 - Price: US$1.00 per 1,000 results (pay per result, no subscription)
 - Returns: Company; Job title; Department; Location and remote; Salary (when published); Posted date; Status (open/closed); Job link
 - Use cases: Job feed from target companies for recruiting; Hiring signals for B2B prospecting; Salary research by role and company

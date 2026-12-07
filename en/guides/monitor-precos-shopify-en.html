@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to track competitor Shopify prices and stock every day (no code)</title><meta name="description" content="Get only what changed in the Shopify stores you watch: price drops and increases, new products, back in stock and sold out.">
+<link rel="canonical" href="https://jplimpeza.com/en/guides/monitor-precos-shopify-en.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/monitor-precos-shopify-en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/monitor-precos-shopify.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/monitor-precos-shopify-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../en/">Camargo Data</a>
+<nav class="nav" aria-label="Navigation"><a href="../../en/#catalogo">Catalogue</a><a href="../../en/#guias">Guides</a><a class="lang" href="../../pt/guias/monitor-precos-shopify.html" hreflang="pt">Português</a></nav></header>
+<main><article class="prose"><h1>How to track competitor Shopify prices and stock every day (no code)</h1><h3>The problem</h3>
+<p>You sell online and there are five, ten or thirty competitor stores that matter. Knowing when one of them cuts a price, launches a product or runs out of stock changes your own pricing and buying. Opening every store each morning and comparing it with last week's spreadsheet does not last.</p>
+<p>Many of those stores run on Shopify, and every Shopify store publishes its catalogue in a standard format that browsers and apps read. You can use that without writing code.</p>
+<h3>The solution in five minutes</h3>
+<p>The <a href="https://jplimpeza.com/en/actors/shopify-monitor.html">Shopify store monitor</a> reads the public catalogue of many Shopify stores at once and, in monitor mode, delivers only the changes. It runs on the <a href="https://apify.com/joaocamargo/shopify-store-monitor">Apify Store</a>.</p>
+<ol>
+<li>Open the Actor and click <strong>Try for free</strong>.</li>
+<li>Paste the store domains, one per line. To follow a single category, paste the collection link (<code>/collections/&lt;name&gt;</code>).</li>
+<li>Turn on monitor mode and pick the change types:</li>
+</ol>
+<pre><code>{ &quot;stores&quot;: [&quot;www.allbirds.com&quot;, &quot;rothys.com&quot;], &quot;onlyChanges&quot;: true, &quot;changeTypes&quot;: [&quot;price_drop&quot;, &quot;price_increase&quot;, &quot;back_in_stock&quot;, &quot;new_product&quot;], &quot;monitorId&quot;: &quot;footwear-competitors&quot; }</code></pre>
+<ol>
+<li>Run it once. The first run saves the baseline and delivers no rows.</li>
+<li>In <strong>Schedules</strong>, run it once a day. From then on every row is a change, with the previous and the current price.</li>
+<li>In <strong>Integrations</strong>, send the result to Google Sheets, Slack, email or a webhook.</li>
+</ol>
+<h3>What each row contains</h3>
+<p>Store, currency, product, variant with its options (size, colour), SKU, vendor, type, price, compare-at price, discount %, availability, weight, images and link. In monitor mode, also the change type (<code>price_drop</code>, <code>price_increase</code>, <code>back_in_stock</code>, <code>out_of_stock</code>, <code>new_product</code>, <code>new_variant</code>, <code>removed</code>), the previous price and when the change was seen.</p>
+<h3>Useful variations</h3>
+<ul>
+<li><strong>A competitor's full catalogue:</strong> turn monitor mode off and export everything to a spreadsheet (<code>&quot;maxResults&quot;: 5000</code>).</li>
+<li><strong>One brand inside multi-brand stores:</strong> <code>&quot;vendors&quot;: [&quot;Brand name&quot;]</code>. Useful for brands that watch how their retailers price them.</li>
+<li><strong>Only discounted items in stock:</strong> <code>&quot;onlyDiscounted&quot;: true, &quot;onlyAvailable&quot;: true</code> and a <code>maxPrice</code>.</li>
+<li><strong>Several lists:</strong> one <code>monitorId</code> per group of stores. Each keeps its own baseline.</li>
+</ul>
+<h3>Pricing</h3>
+<p>You pay per row delivered: US$1 per 1,000 rows, before Apify plan discounts. In monitor mode you only pay for changes: watching a store that changes little every day costs cents. You can cap the cost of each run.</p>
+<h3>Limits</h3>
+<p>The Actor reads only the public catalogue the store publishes. It does not log in, does not go through checkout and reads no customer data. &quot;Available&quot; is what the store shows shoppers, not an exact stock count. If a store does not expose its catalogue (HTTP 401, 403 or 404), the Actor logs a warning and moves on to the other stores; if it asks to slow down (HTTP 429), the Actor waits and retries, without getting around blocks. Stores that are not on Shopify do not work.</p></article></main>
+<footer>Official public and company data. No personal data. Run on Apify, pay per use. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

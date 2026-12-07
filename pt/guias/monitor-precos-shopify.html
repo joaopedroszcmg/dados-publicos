@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como acompanhar preço e estoque de lojas Shopify concorrentes todo dia (sem programar)</title><meta name="description" content="Receba só o que mudou nas lojas Shopify que você acompanha: queda e alta de preço, produto novo, volta ao estoque e esgotado.">
+<link rel="canonical" href="https://jplimpeza.com/pt/guias/monitor-precos-shopify.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/monitor-precos-shopify.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/monitor-precos-shopify-en.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/monitor-precos-shopify-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../pt/">Camargo Data</a>
+<nav class="nav" aria-label="Navegação"><a href="../../pt/#catalogo">Catálogo</a><a href="../../pt/#guias">Guias</a><a class="lang" href="../../en/guides/monitor-precos-shopify-en.html" hreflang="en">English</a></nav></header>
+<main><article class="prose"><h1>Como acompanhar preço e estoque de lojas Shopify concorrentes todo dia (sem programar)</h1><h3>O problema</h3>
+<p>Você vende online e tem cinco, dez ou trinta lojas concorrentes que importam. Saber quando uma delas baixa preço, lança um produto ou fica sem estoque muda a sua decisão de preço e de compra. Abrir cada loja todo dia e comparar com a planilha da semana passada não se sustenta.</p>
+<p>Boa parte dessas lojas roda em Shopify, e toda loja Shopify publica o catálogo num formato padrão que navegadores e aplicativos leem. Dá para usar isso sem programar.</p>
+<h3>A solução em cinco minutos</h3>
+<p>O <a href="https://jplimpeza.com/pt/actors/shopify-monitor.html">Monitor de lojas Shopify</a> lê o catálogo público de várias lojas Shopify de uma vez e, no modo monitor, entrega só as mudanças. Ele roda na <a href="https://apify.com/joaocamargo/shopify-store-monitor">Apify Store</a>.</p>
+<ol>
+<li>Abra o Actor e clique em <strong>Try for free</strong>.</li>
+<li>Cole os domínios das lojas, um por linha. Para acompanhar só uma categoria, cole o link da coleção (<code>/collections/&lt;nome&gt;</code>).</li>
+<li>Ligue o modo monitor e escolha os tipos de mudança:</li>
+</ol>
+<pre><code>{ &quot;stores&quot;: [&quot;www.allbirds.com&quot;, &quot;rothys.com&quot;], &quot;onlyChanges&quot;: true, &quot;changeTypes&quot;: [&quot;price_drop&quot;, &quot;price_increase&quot;, &quot;back_in_stock&quot;, &quot;new_product&quot;], &quot;monitorId&quot;: &quot;concorrentes-calcados&quot; }</code></pre>
+<ol>
+<li>Rode uma vez. A primeira execução guarda a base e não entrega linhas.</li>
+<li>Em <strong>Schedules</strong>, agende uma execução por dia. A partir daí cada linha é uma mudança, com o preço anterior e o atual.</li>
+<li>Em <strong>Integrations</strong>, mande o resultado para Google Sheets, Slack, e-mail ou webhook.</li>
+</ol>
+<h3>O que vem em cada linha</h3>
+<p>Loja, moeda, produto, variante com as opções (tamanho, cor), SKU, marca, tipo, preço, preço riscado, desconto em %, disponibilidade, peso, imagens e link. No modo monitor, também o tipo de mudança (<code>price_drop</code>, <code>price_increase</code>, <code>back_in_stock</code>, <code>out_of_stock</code>, <code>new_product</code>, <code>new_variant</code>, <code>removed</code>), o preço anterior e a hora em que a mudança foi vista.</p>
+<h3>Variações úteis</h3>
+<ul>
+<li><strong>Catálogo completo de um concorrente:</strong> desligue o modo monitor e exporte tudo em planilha (<code>&quot;maxResults&quot;: 5000</code>).</li>
+<li><strong>Uma marca dentro de lojas multimarcas:</strong> <code>&quot;vendors&quot;: [&quot;Nome da marca&quot;]</code>. Serve para marcas que acompanham o preço dos revendedores.</li>
+<li><strong>Só promoções com estoque:</strong> <code>&quot;onlyDiscounted&quot;: true, &quot;onlyAvailable&quot;: true</code> e um <code>maxPrice</code>.</li>
+<li><strong>Várias listas:</strong> um <code>monitorId</code> por grupo de lojas. Cada um guarda a sua base.</li>
+</ul>
+<h3>Quanto custa</h3>
+<p>Você paga por linha entregue: US$1 por 1.000 linhas, antes dos descontos dos planos da Apify. No modo monitor, você só paga pelas mudanças: acompanhar todo dia uma loja que muda pouco custa centavos. Dá para limitar o gasto de cada execução.</p>
+<h3>Limites</h3>
+<p>O Actor lê só o catálogo público que a loja publica. Não faz login, não passa pelo checkout e não lê dados de clientes. &quot;Disponível&quot; é o que a loja mostra ao comprador, não a quantidade exata em estoque. Se uma loja não abrir o catálogo (HTTP 401, 403 ou 404), o Actor registra o aviso e segue com as outras; se pedir para esperar (HTTP 429), ele espera e tenta de novo, sem contornar bloqueio. Lojas que não são Shopify não funcionam.</p></article></main>
+<footer>Dados públicos oficiais e de empresas. Sem dados pessoais. Execute na Apify, pague por uso. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

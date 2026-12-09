@@ -122,12 +122,12 @@ Catalogues, prices and stock from online stores.
 
 ### Shopify store monitor
 
-Reads the public catalogue of Shopify stores: products, variants with named options (size, colour), price, compare-at price, discount, availability, weight and every image. Optionally, barcode (GTIN/EAN/UPC) and numeric stock per variant, when the store publishes them. Takes a whole store or a single collection (/collections/<handle> URL). In monitor mode it returns only changes: new products, price drops or rises, back in stock and sold out.
+Reads the public catalogue of Shopify stores: products, variants with named options (size, colour), price, compare-at price, discount, availability, weight and every image. Takes a whole store or a single collection (/collections/<handle> URL). In monitor mode it returns only changes: new products, price drops or rises, back in stock and sold out.
 
 - Coverage: Any public Shopify store
 - Price: US$1.00 per 1,000 results (pay per result, no subscription)
-- Returns: Store; Collection; Product and variant; Variant options (size, colour); Price and compare-at price; Discount; Currency; Availability; Barcode (GTIN, optional); Stock per variant (optional); Weight; All images; Product link
-- Use cases: Track competitor prices; Back-in-stock alerts; Track a single collection (e.g. sale or new arrivals); Match products by barcode (GTIN) and track stock levels; Export a store's catalogue to a spreadsheet
+- Returns: Store; Collection; Product and variant; Variant options (size, colour); Price and compare-at price; Discount; Currency; Availability; Weight; All images; Product link
+- Use cases: Track competitor prices; Back-in-stock alerts; Track a single collection (e.g. sale or new arrivals); Export a store's catalogue to a spreadsheet
 - Apify Store: https://apify.com/joaocamargo/shopify-store-monitor
 - Page: https://jplimpeza.com/en/actors/shopify-monitor.html (Portuguese: https://jplimpeza.com/pt/actors/shopify-monitor.html)
 - API (synchronous, returns the items): POST https://api.apify.com/v2/acts/joaocamargo~shopify-store-monitor/run-sync-get-dataset-items with the JSON input in the body and an Apify token

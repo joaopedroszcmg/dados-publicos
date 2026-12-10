@@ -98,6 +98,19 @@ Drug registrations from Anvisa's official open data: product, active ingredients
 - MCP: https://mcp.apify.com/?actors=joaocamargo/anvisa-registros
 - Example input: `{"termos":["losartana"],"maxResults":20}`
 
+### UK companies
+
+Bulk lookup by company number, search by name or list by SIC code and incorporation date: status, type, SIC, registered office and accounts dates. No personal data on directors or owners.
+
+- Coverage: United Kingdom
+- Returns: Company number; Name; Status; Type; Incorporation date; SIC codes; Registered office; Accounts due date
+- Use cases: Build lists of UK companies by industry (SIC) and incorporation date; Check status and registered office for a batch of numbers (KYB); Match a company name to its number and status
+- Apify Store: https://apify.com/joaocamargo/uk-companies
+- Page: https://jplimpeza.com/en/actors/uk-companies.html (Portuguese: https://jplimpeza.com/pt/actors/uk-companies.html)
+- API (synchronous, returns the items): POST https://api.apify.com/v2/acts//run-sync-get-dataset-items with the JSON input in the body and an Apify token
+- MCP: https://mcp.apify.com/?actors=undefined
+- Example input: `{"companyNumbers":["00445790","00000006"]}`
+
 ## Jobs
 
 Job postings from company career sites.

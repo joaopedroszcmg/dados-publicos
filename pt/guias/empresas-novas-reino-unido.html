@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como montar uma lista de empresas recém-abertas no Reino Unido por setor (sem chave de API)</title><meta name="description" content="Puxe da Companies House todas as empresas britânicas abertas desde uma data num código SIC, com situação, tipo, SIC e sede registrada, numa tabela só. Sem conta nem chave de API.">
+<link rel="canonical" href="https://jplimpeza.com/pt/guias/empresas-novas-reino-unido.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/empresas-novas-reino-unido.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/empresas-novas-reino-unido-en.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/empresas-novas-reino-unido-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../pt/">Camargo Data</a>
+<nav class="nav" aria-label="Navegação"><a href="../../pt/#catalogo">Catálogo</a><a href="../../pt/#guias">Guias</a><a class="lang" href="../../en/guides/empresas-novas-reino-unido-en.html" hreflang="en">English</a></nav></header>
+<main><article class="prose"><h1>Como montar uma lista de empresas recém-abertas no Reino Unido por setor (sem chave de API)</h1><h3>O problema</h3>
+<p>Empresa recém-aberta é o melhor lead para contadores, bancos, seguradoras, agências e fornecedores de software: ela precisa de tudo ao mesmo tempo. A Companies House publica toda abertura de empresa no Reino Unido, mas o site mostra uma empresa por vez, e a API oficial exige cadastro, chave e programação.</p>
+<h3>A solução em cinco minutos</h3>
+<p><a href="https://jplimpeza.com/pt/actors/uk-companies.html">Empresas do Reino Unido</a> consulta a API oficial da Companies House por você e devolve uma linha limpa por empresa. Você pode rodar na <a href="https://apify.com/joaocamargo/uk-companies">Apify Store</a>.</p>
+<ol>
+<li>Abra o Actor e clique em <strong>Try for free</strong>.</li>
+<li>Informe um código SIC e uma data inicial. Exemplo: empresas de desenvolvimento de software abertas desde 1º de novembro de 2026:</li>
+</ol>
+<pre><code>{ &quot;sicCodes&quot;: [&quot;62012&quot;], &quot;incorporatedFrom&quot;: &quot;2026-11-01&quot;, &quot;companyStatus&quot;: &quot;active&quot;, &quot;maxResults&quot;: 100 }</code></pre>
+<ol>
+<li>Rode. Cada empresa vem com número, nome, situação, tipo, data de abertura, códigos SIC, sede registrada e prazos de contas e de confirmation statement.</li>
+<li>Em <strong>Schedules</strong>, rode toda semana com uma data inicial nova e, em <strong>Integrations</strong>, mande as linhas para o Google Sheets ou para o seu CRM.</li>
+</ol>
+<h3>Variações úteis</h3>
+<ul>
+<li><strong>Conferir uma planilha de números (KYB):</strong> <code>{ &quot;companyNumbers&quot;: [&quot;00445790&quot;, &quot;SC005336&quot;] }</code>. Os zeros à esquerda são opcionais, e número desconhecido não é cobrado.</li>
+<li><strong>Achar uma empresa pelo nome:</strong> <code>{ &quot;searchTerms&quot;: [&quot;Northwind Trading&quot;] }</code>.</li>
+<li><strong>Vários setores:</strong> ponha mais de um código em <code>sicCodes</code>, por exemplo <code>[&quot;41201&quot;, &quot;43999&quot;]</code> para construção.</li>
+<li><strong>Empresas encerradas:</strong> <code>&quot;companyStatus&quot;: &quot;dissolved&quot;</code>.</li>
+</ul>
+<h3>Quanto custa</h3>
+<p>Paga por empresa entregue (veja a aba Pricing). Número inválido ou desconhecido não é cobrado, e <code>maxResults</code> limita cada execução.</p>
+<h3>Limites</h3>
+<p>Só o perfil da empresa é entregue. Diretores, sócios com controle significativo (PSC), registro de garantias e histórico de documentos ficam de fora porque são dados pessoais. O Actor não é operado nem endossado pela Companies House; os dados são publicados sob a Open Government Licence v3.0.</p></article></main>
+<footer>Dados públicos oficiais e de empresas. Sem dados pessoais. Execute na Apify, pague por uso. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

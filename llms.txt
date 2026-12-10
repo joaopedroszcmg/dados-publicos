@@ -149,6 +149,7 @@ Reads the public catalogue of Shopify stores: products, variants with named opti
 
 ## Guides
 
+- [How to get a list of newly incorporated UK companies by industry (no API key)](https://jplimpeza.com/en/guides/empresas-novas-reino-unido-en.html): Pull every UK company incorporated since a date for a SIC code from Companies House, with status, type, SIC and registered office, in one table. No Companies House account or API key.
 - [How to get Brazil's open IT tenders every day (no code)](https://jplimpeza.com/en/guides/licitacoes-ti-pncp-en.html): Track Brazilian public tenders for laptops, servers and software on PNCP and receive only new calls, with line items and values.
 - [How to track competitor Shopify prices and stock every day (no code)](https://jplimpeza.com/en/guides/monitor-precos-shopify-en.html): Get only what changed in the Shopify stores you watch: price drops and increases, new products, back in stock and sold out.
 - [How to get a daily list of new jobs from your target companies (no code)](https://jplimpeza.com/en/guides/vagas-empresas-alvo-en.html): Watch the career sites of the companies you care about, whether they use Greenhouse, Lever, Workday or 14 other ATS, and get only the new jobs each morning.

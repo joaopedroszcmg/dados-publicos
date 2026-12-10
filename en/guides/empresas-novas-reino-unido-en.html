@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to get a list of newly incorporated UK companies by industry (no API key)</title><meta name="description" content="Pull every UK company incorporated since a date for a SIC code from Companies House, with status, type, SIC and registered office, in one table. No Companies House account or API key.">
+<link rel="canonical" href="https://jplimpeza.com/en/guides/empresas-novas-reino-unido-en.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/empresas-novas-reino-unido-en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/empresas-novas-reino-unido.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/empresas-novas-reino-unido-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../en/">Camargo Data</a>
+<nav class="nav" aria-label="Navigation"><a href="../../en/#catalogo">Catalogue</a><a href="../../en/#guias">Guides</a><a class="lang" href="../../pt/guias/empresas-novas-reino-unido.html" hreflang="pt">Português</a></nav></header>
+<main><article class="prose"><h1>How to get a list of newly incorporated UK companies by industry (no API key)</h1><h3>The problem</h3>
+<p>New companies are the best leads for accountants, banks, insurers, web agencies and software vendors: they need everything at once. Companies House publishes every new incorporation, but its website shows one company at a time, and the official API asks you to register, manage a key and write code.</p>
+<h3>The solution in five minutes</h3>
+<p><a href="https://jplimpeza.com/en/actors/uk-companies.html">UK companies</a> reads the official Companies House API for you and returns one clean row per company. You can run it on the <a href="https://apify.com/joaocamargo/uk-companies">Apify Store</a>.</p>
+<ol>
+<li>Open the Actor and click <strong>Try for free</strong>.</li>
+<li>Enter a SIC code and a start date. Example: software development companies incorporated since 1 November 2026:</li>
+</ol>
+<pre><code>{ &quot;sicCodes&quot;: [&quot;62012&quot;], &quot;incorporatedFrom&quot;: &quot;2026-11-01&quot;, &quot;companyStatus&quot;: &quot;active&quot;, &quot;maxResults&quot;: 100 }</code></pre>
+<ol>
+<li>Run it. Each company comes with number, name, status, type, incorporation date, SIC codes, registered office and accounts and confirmation statement dates.</li>
+<li>In <strong>Schedules</strong>, run it weekly with a new start date, and in <strong>Integrations</strong> send the rows to Google Sheets or your CRM.</li>
+</ol>
+<h3>Useful variations</h3>
+<ul>
+<li><strong>Check a spreadsheet of numbers (KYB):</strong> <code>{ &quot;companyNumbers&quot;: [&quot;00445790&quot;, &quot;SC005336&quot;] }</code>. Leading zeros are optional, and unknown numbers are not charged.</li>
+<li><strong>Find a company by name:</strong> <code>{ &quot;searchTerms&quot;: [&quot;Northwind Trading&quot;] }</code>.</li>
+<li><strong>Several industries:</strong> put more than one code in <code>sicCodes</code>, for example <code>[&quot;41201&quot;, &quot;43999&quot;]</code> for construction.</li>
+<li><strong>Dissolved companies:</strong> <code>&quot;companyStatus&quot;: &quot;dissolved&quot;</code>.</li>
+</ul>
+<h3>What it costs</h3>
+<p>Pay per company delivered (see the Pricing tab). Invalid or unknown numbers are not charged, and <code>maxResults</code> caps each run.</p>
+<h3>Limits</h3>
+<p>Only the company profile is returned. Directors, persons with significant control, the charges register and filing history are not, because they are personal data. The Actor is not operated by or endorsed by Companies House; data is published under the Open Government Licence v3.0.</p></article></main>
+<footer>Official public and company data. No personal data. Run on Apify, pay per use. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

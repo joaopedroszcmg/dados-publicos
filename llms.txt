@@ -147,6 +147,23 @@ Reads the public catalogue of Shopify stores: products, variants with named opti
 - MCP: https://mcp.apify.com/?actors=joaocamargo/shopify-store-monitor
 - Example input: `{"stores":["www.allbirds.com","www.kyliecosmetics.com"],"maxProductsPerStore":50,"maxResults":45}`
 
+## Weather and climate
+
+Weather forecasts and observations from official services.
+
+### Spain weather (AEMET)
+
+Daily forecast by INE municipality code and hourly observations by station or province, straight from AEMET OpenData. No account and no key to paste: the Actor already has one. Unknown codes are not charged.
+
+- Coverage: Spain
+- Returns: Municipality code and name; Date; Max and min temperature; Rain probability; Sky state; Wind; Humidity and UV; Station and observation time
+- Use cases: Check the next 7 days for a list of Spanish municipalities (logistics, construction, events); Read the latest temperature, rain and wind by province (energy, agriculture); Monitor the weather on an Apify schedule without storing a personal AEMET key
+- Apify Store: https://apify.com/joaocamargo/aemet-weather
+- Page: https://jplimpeza.com/en/actors/aemet-weather.html (Portuguese: https://jplimpeza.com/pt/actors/aemet-weather.html)
+- API (synchronous, returns the items): POST https://api.apify.com/v2/acts//run-sync-get-dataset-items with the JSON input in the body and an Apify token
+- MCP: https://mcp.apify.com/?actors=undefined
+- Example input: `{"municipalities":["28079","08019"]}`
+
 ## Guides
 
 - [How to get a list of newly incorporated UK companies by industry (no API key)](https://jplimpeza.com/en/guides/empresas-novas-reino-unido-en.html): Pull every UK company incorporated since a date for a SIC code from Companies House, with status, type, SIC and registered office, in one table. No Companies House account or API key.

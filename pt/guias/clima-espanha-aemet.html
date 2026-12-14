@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como receber a previsão da AEMET de uma lista de cidades da Espanha numa planilha todo dia (sem chave de API)</title><meta name="description" content="Previsão oficial de 7 dias da AEMET para todos os municípios espanhóis que importam para você, entregue no Google Sheets ou Excel por agendamento. Sem chave, sem código.">
+<link rel="canonical" href="https://jplimpeza.com/pt/guias/clima-espanha-aemet.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/clima-espanha-aemet.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/clima-espanha-aemet-en.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/clima-espanha-aemet-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../pt/">Camargo Data</a>
+<nav class="nav" aria-label="Navegação"><a href="../../pt/#catalogo">Catálogo</a><a href="../../pt/#guias">Guias</a><a class="lang" href="../../en/guides/clima-espanha-aemet-en.html" hreflang="en">English</a></nav></header>
+<main><article class="prose"><h1>Como receber a previsão da AEMET de uma lista de cidades da Espanha numa planilha todo dia (sem chave de API)</h1><h3>O problema</h3>
+<p>Obras, rotas de entrega, eventos ao ar livre, fazendas e usinas solares dependem do tempo em cidades específicas da Espanha. A AEMET, a agência estatal de meteorologia espanhola, publica a previsão oficial de cada município, mas o site mostra uma cidade por vez. A API AEMET OpenData exige uma chave pessoal (pedida por e-mail com captcha e renovada a cada poucos meses), duas requisições por resposta e campos com abreviações em espanhol.</p>
+<h3>A solução em cinco minutos</h3>
+<p>O <a href="https://jplimpeza.com/pt/actors/aemet-weather.html">Clima da Espanha (AEMET)</a> consulta a AEMET OpenData por você, com uma chave já configurada no Actor, e devolve uma linha simples por cidade e por dia. Rode na <a href="https://apify.com/joaocamargo/aemet-weather">Apify Store</a>.</p>
+<ol>
+<li>Ache o código INE de 5 dígitos de cada município (o INE publica a lista; Madri é <code>28079</code>, Barcelona <code>08019</code>, Sevilha <code>41091</code>). O zero à esquerda que faltar é completado.</li>
+<li>Abra o Actor, clique em <strong>Try for free</strong> e cole os códigos:</li>
+</ol>
+<pre><code>{ &quot;municipalities&quot;: [&quot;28079&quot;, &quot;08019&quot;, &quot;41091&quot;] }</code></pre>
+<ol>
+<li>Rode. Cada linha traz nome da cidade, data, temperatura máxima e mínima, probabilidade de chuva, estado do céu, direção e velocidade do vento, umidade e índice UV máximo.</li>
+<li>Em <strong>Schedules</strong>, agende para toda manhã. Em <strong>Integrations</strong>, mande as linhas para o Google Sheets, Excel (via OneDrive), Slack ou um webhook.</li>
+</ol>
+<h3>Variações úteis</h3>
+<ul>
+<li><strong>O que aconteceu de fato ontem:</strong> observações das estações da AEMET nas últimas 24 horas, por província: <code>{ &quot;provinces&quot;: [&quot;Valencia&quot;, &quot;Malaga&quot;], &quot;latestOnly&quot;: false }</code>. Acentos e maiúsculas são ignorados.</li>
+<li><strong>Uma estação só:</strong> <code>{ &quot;stationIds&quot;: [&quot;3195&quot;] }</code> (Madri, Retiro).</li>
+<li><strong>Previsão e observações juntas:</strong> ponha <code>municipalities</code> e <code>provinces</code> na mesma entrada.</li>
+<li><strong>Sua própria chave:</strong> se já tiver uma, cole em <code>apiKey</code>; senão, deixe vazio.</li>
+</ul>
+<h3>Quanto custa</h3>
+<p>Paga por linha entregue (veja a aba Pricing), cerca de US$1 por 1.000 linhas. Uma semana de previsão para 20 cidades são 140 linhas. Códigos e províncias desconhecidos vão para o registro <code>PROBLEMS</code> e não são cobrados.</p>
+<h3>Limites</h3>
+<p>Só previsão diária (7 dias) e observações das últimas 24 horas: sem previsão por hora, avisos ou histórico climático nesta versão. Agende as observações se quiser montar seu próprio histórico. Os dados vêm da AEMET OpenData com a atribuição que a AEMET pede; o Actor é um cliente independente, sem vínculo com a AEMET.</p></article></main>
+<footer>Dados públicos oficiais e de empresas. Sem dados pessoais. Execute na Apify, pague por uso. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

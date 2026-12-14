@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to get the AEMET forecast for a list of Spanish towns in a spreadsheet every morning (no API key)</title><meta name="description" content="A 7-day AEMET forecast for every municipality you care about, delivered to Google Sheets or Excel on a schedule. No AEMET key, no code.">
+<link rel="canonical" href="https://jplimpeza.com/en/guides/clima-espanha-aemet-en.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/clima-espanha-aemet-en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/clima-espanha-aemet.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/clima-espanha-aemet-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../en/">Camargo Data</a>
+<nav class="nav" aria-label="Navigation"><a href="../../en/#catalogo">Catalogue</a><a href="../../en/#guias">Guides</a><a class="lang" href="../../pt/guias/clima-espanha-aemet.html" hreflang="pt">Português</a></nav></header>
+<main><article class="prose"><h1>How to get the AEMET forecast for a list of Spanish towns in a spreadsheet every morning (no API key)</h1><h3>The problem</h3>
+<p>Construction sites, delivery routes, outdoor events, farms and solar plants all depend on the weather in specific Spanish towns. AEMET, Spain's state weather agency, publishes an official forecast for every municipality, but its website shows one town at a time. The AEMET OpenData API needs a personal key (requested by e-mail with a captcha, renewed every few months), two requests per answer, and Spanish field abbreviations.</p>
+<h3>The solution in five minutes</h3>
+<p><a href="https://jplimpeza.com/en/actors/aemet-weather.html">Spain weather (AEMET)</a> calls AEMET OpenData for you, with a key already set up on the Actor, and returns one flat row per town per day. Run it on the <a href="https://apify.com/joaocamargo/aemet-weather">Apify Store</a>.</p>
+<ol>
+<li>Find the 5-digit INE code of each municipality (the INE publishes the list; Madrid is <code>28079</code>, Barcelona <code>08019</code>, Seville <code>41091</code>). A missing leading zero is added for you.</li>
+<li>Open the Actor, click <strong>Try for free</strong> and paste the codes:</li>
+</ol>
+<pre><code>{ &quot;municipalities&quot;: [&quot;28079&quot;, &quot;08019&quot;, &quot;41091&quot;] }</code></pre>
+<ol>
+<li>Run it. Each row has the town name, date, max and min temperature, rain probability, sky state, wind direction and speed, humidity and maximum UV index.</li>
+<li>In <strong>Schedules</strong>, run it every morning. In <strong>Integrations</strong>, send the rows to Google Sheets, Excel (via OneDrive), Slack or a webhook.</li>
+</ol>
+<h3>Useful variations</h3>
+<ul>
+<li><strong>What actually happened yesterday:</strong> observations from AEMET stations for the last 24 hours, by province: <code>{ &quot;provinces&quot;: [&quot;Valencia&quot;, &quot;Malaga&quot;], &quot;latestOnly&quot;: false }</code>. Accents and capitals are ignored.</li>
+<li><strong>One station only:</strong> <code>{ &quot;stationIds&quot;: [&quot;3195&quot;] }</code> (Madrid Retiro).</li>
+<li><strong>Forecast and observations together:</strong> put <code>municipalities</code> and <code>provinces</code> in the same input.</li>
+<li><strong>Your own key:</strong> if you already have one, paste it in <code>apiKey</code>; otherwise leave it empty.</li>
+</ul>
+<h3>What it costs</h3>
+<p>Pay per row delivered (see the Pricing tab), about US$1 per 1,000 rows. A week of forecast for 20 towns is 140 rows. Unknown codes and provinces are listed in a <code>PROBLEMS</code> record and are not charged.</p>
+<h3>Limits</h3>
+<p>Daily forecast (7 days) and the last 24 hours of observations only: no hourly forecast, warnings or climate history in this version. Schedule the observations if you want to build your own history. Data comes from AEMET OpenData with the attribution AEMET requires; the Actor is an independent client, not affiliated with AEMET.</p></article></main>
+<footer>Official public and company data. No personal data. Run on Apify, pay per use. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

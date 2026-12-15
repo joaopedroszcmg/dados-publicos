@@ -136,7 +136,7 @@ Catalogues, prices and stock from online stores.
 
 ### Shopify store monitor
 
-Reads the public catalogue of Shopify stores: products, variants with named options (size, colour), price, compare-at price, discount, availability, weight and every image. Optionally, barcode (GTIN/EAN/UPC) and numeric stock per variant, when the store publishes them. Takes a whole store or a single collection (/collections/<handle> URL). In monitor mode it returns only changes: new products, price drops or rises, back in stock and sold out.
+Reads the public catalogue of Shopify stores: products, variants with named options (size, colour), price, compare-at price, discount, availability, weight and every image. Optionally, barcode (GTIN/EAN/UPC) and numeric stock per variant, when the store publishes them, with the code already normalised to GTIN-14 and its check digit validated, ready to match the same product across stores. Takes a whole store or a single collection (/collections/<handle> URL). In monitor mode it returns only changes: new products, price drops or rises, back in stock and sold out.
 
 - Coverage: Any public Shopify store
 - Price: US$1.00 per 1,000 results (pay per result, no subscription)

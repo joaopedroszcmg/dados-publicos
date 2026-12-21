@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to list Brazilian drug registrations (Anvisa) that expire in the coming months, in a spreadsheet</title><meta name="description" content="Anvisa drug registrations by company, active ingredient or therapeutic class, with expiry month and status, from the official open-data file to Excel or Google Sheets. No code.">
+<link rel="canonical" href="https://jplimpeza.com/en/guides/registros-anvisa-vencimento-en.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/registros-anvisa-vencimento-en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/registros-anvisa-vencimento.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/registros-anvisa-vencimento-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../en/">Camargo Data</a>
+<nav class="nav" aria-label="Navigation"><a href="../../en/#catalogo">Catalogue</a><a href="../../en/#guias">Guides</a><a class="lang" href="../../pt/guias/registros-anvisa-vencimento.html" hreflang="pt">Português</a></nav></header>
+<main><article class="prose"><h1>How to list Brazilian drug registrations (Anvisa) that expire in the coming months, in a spreadsheet</h1><h3>The problem</h3>
+<p>Every drug sold in Brazil needs a registration with Anvisa, the national health regulator, and every registration has an expiry date. Regulatory affairs teams need to know months in advance which of their company's registrations expire, so the renewal is filed in time. Importers, distributors and hospital buyers want to know whether the registration of a product they buy is active, and until when. The Anvisa website shows one product at a time, and the open-data file is about 46 MB, in Portuguese, with duplicated rows.</p>
+<h3>The solution in five minutes</h3>
+<p><a href="https://jplimpeza.com/en/actors/anvisa-registros.html">Brazil drug registrations (Anvisa)</a> reads Anvisa's official open-data file, collapses duplicated rows and returns one row per registration, with its expiry month. Run it on the <a href="https://apify.com/joaocamargo/anvisa-registros">Apify Store</a>.</p>
+<ol>
+<li>Open the Actor and click <strong>Try for free</strong>.</li>
+<li>To list one company's registrations that expire by June 2027, paste:</li>
+</ol>
+<pre><code>{ &quot;cnpjsEmpresa&quot;: [&quot;05.161.069/0001-10&quot;], &quot;venceAte&quot;: &quot;2027-06&quot;, &quot;maxResults&quot;: 500 }</code></pre>
+<ol>
+<li>Run. Each row has <code>numeroRegistro</code> (registration number), <code>nomeProduto</code> (product name), <code>principiosAtivos</code> (active ingredients), <code>classeTerapeutica</code> (therapeutic class), <code>categoriaRegulatoria</code> (new, generic, similar...), <code>situacao</code> (active or inactive), <code>vencimentoRegistro</code> (expiry, YYYY-MM), <code>empresaCnpj</code> and <code>empresaRazaoSocial</code> (the registration holder).</li>
+<li>Download as Excel or CSV, or send it to Google Sheets from the <strong>Integrations</strong> tab. Sort by <code>vencimentoRegistro</code> and you have a renewal calendar.</li>
+</ol>
+<p>The CNPJ is the Brazilian company number; it works with or without punctuation. Replace it with your company's, or with the suppliers you want to follow.</p>
+<h3>Useful variations</h3>
+<ul>
+<li><strong>By active ingredient:</strong> who holds an active registration for losartan: <code>{ &quot;termos&quot;: [&quot;losartana&quot;], &quot;maxResults&quot;: 200 }</code>. Field names and search terms are in Portuguese, as in the source; case and accents are ignored.</li>
+<li><strong>Generics in a class that expire soon:</strong> <code>{ &quot;categorias&quot;: [&quot;Genérico&quot;], &quot;classeTerapeutica&quot;: &quot;renina&quot;, &quot;venceAte&quot;: &quot;2027-06&quot;, &quot;maxResults&quot;: 1000 }</code>.</li>
+<li><strong>Include cancelled registrations:</strong> add <code>&quot;situacao&quot;: &quot;todos&quot;</code> (the default is active only).</li>
+<li><strong>Automatic alerts:</strong> with <code>&quot;somenteMudancas&quot;: true</code> and one <code>monitorId</code> per company, schedule a daily run under <strong>Schedules</strong>. After the initial baseline, each run delivers only what changed: new, cancelled, reactivated or expiry-changed registrations, with the previous status and expiry.</li>
+</ul>
+<h3>What it costs</h3>
+<p>Pay per registration delivered: US$0.003 each (US$3 per 1,000), plus a small start fee. The expiry list of a mid-size laboratory fits in a few hundred rows. In monitor mode, unchanged registrations are neither delivered nor charged. Use *Maximum cost per run* to set a cap.</p>
+<h3>Limits</h3>
+<p>Only drugs with a registration number: notified products (no registration) are left out and counted in <code>RUN_STATS</code>. Expiry is a month (YYYY-MM), as published by Anvisa. The data is the public file Anvisa updates daily; the Actor does not query ongoing applications or petitions. The source names the holding company, not individuals, and the output has no personal identifiers, phone numbers or e-mails. Cite Anvisa as the source when you republish the data.</p></article></main>
+<footer>Official public and company data. No personal data. Run on Apify, pay per use. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

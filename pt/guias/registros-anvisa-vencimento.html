@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como listar os registros de medicamentos da Anvisa que vencem nos próximos meses (planilha, sem programar)</title><meta name="description" content="Registros de medicamentos por empresa, princípio ativo ou classe, com mês de vencimento e situação, direto do arquivo oficial da Anvisa para o Excel ou Google Sheets.">
+<link rel="canonical" href="https://jplimpeza.com/pt/guias/registros-anvisa-vencimento.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/registros-anvisa-vencimento.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/registros-anvisa-vencimento-en.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/registros-anvisa-vencimento-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../pt/">Camargo Data</a>
+<nav class="nav" aria-label="Navegação"><a href="../../pt/#catalogo">Catálogo</a><a href="../../pt/#guias">Guias</a><a class="lang" href="../../en/guides/registros-anvisa-vencimento-en.html" hreflang="en">English</a></nav></header>
+<main><article class="prose"><h1>Como listar os registros de medicamentos da Anvisa que vencem nos próximos meses (planilha, sem programar)</h1><h3>O problema</h3>
+<p>Registro de medicamento na Anvisa tem prazo. Quem cuida de assuntos regulatórios num laboratório precisa saber com meses de antecedência quais registros da empresa vencem, para protocolar a renovação a tempo. Quem compra ou distribui medicamentos (hospitais, distribuidoras, farmácias de rede) quer saber se o registro do produto que compra está ativo e até quando. A consulta no site da Anvisa mostra um produto por vez, e o arquivo de dados abertos tem cerca de 46 MB, com linhas repetidas e colunas que não interessam.</p>
+<h3>A solução em cinco minutos</h3>
+<p>O <a href="https://jplimpeza.com/pt/actors/anvisa-registros.html">Registros de medicamentos da Anvisa</a> lê o arquivo oficial de dados abertos da Anvisa, junta as linhas repetidas e entrega uma linha por registro, com o mês de vencimento. Rode na <a href="https://apify.com/joaocamargo/anvisa-registros">Apify Store</a>.</p>
+<ol>
+<li>Abra o Actor e clique em <strong>Try for free</strong>.</li>
+<li>Para ver os registros de uma empresa que vencem até junho de 2027, cole:</li>
+</ol>
+<pre><code>{ &quot;cnpjsEmpresa&quot;: [&quot;05.161.069/0001-10&quot;], &quot;venceAte&quot;: &quot;2027-06&quot;, &quot;maxResults&quot;: 500 }</code></pre>
+<ol>
+<li>Rode. Cada linha traz <code>numeroRegistro</code>, <code>nomeProduto</code>, <code>principiosAtivos</code>, <code>classeTerapeutica</code>, <code>categoriaRegulatoria</code> (Novo, Genérico, Similar...), <code>situacao</code>, <code>vencimentoRegistro</code> (AAAA-MM), <code>empresaCnpj</code> e <code>empresaRazaoSocial</code>.</li>
+<li>Baixe em Excel ou CSV, ou mande para o Google Sheets pela aba <strong>Integrations</strong>. Ordene por <code>vencimentoRegistro</code> e você tem o calendário de renovações.</li>
+</ol>
+<p>O CNPJ entra com ou sem pontuação. Troque pelo CNPJ da sua empresa ou dos fornecedores que você quer acompanhar.</p>
+<h3>Variações úteis</h3>
+<ul>
+<li><strong>Por princípio ativo:</strong> quem tem registro ativo de losartana: <code>{ &quot;termos&quot;: [&quot;losartana&quot;], &quot;maxResults&quot;: 200 }</code>. A busca ignora maiúsculas e acentos.</li>
+<li><strong>Genéricos de uma classe que vencem logo:</strong> <code>{ &quot;categorias&quot;: [&quot;Genérico&quot;], &quot;classeTerapeutica&quot;: &quot;renina&quot;, &quot;venceAte&quot;: &quot;2027-06&quot;, &quot;maxResults&quot;: 1000 }</code>.</li>
+<li><strong>Registros cancelados também:</strong> acrescente <code>&quot;situacao&quot;: &quot;todos&quot;</code> (o padrão é só ativos).</li>
+<li><strong>Aviso automático:</strong> com <code>&quot;somenteMudancas&quot;: true</code> e um <code>monitorId</code> por empresa, agende todo dia em <strong>Schedules</strong>. Depois da base inicial, cada execução entrega só o que mudou: registro novo, inativado, reativado ou com vencimento alterado, com a situação e o vencimento anteriores.</li>
+</ul>
+<h3>Quanto custa</h3>
+<p>Paga por registro entregue: US$0,003 por registro (US$3 por 1.000), mais uma taxa de início pequena. A lista de vencimentos de um laboratório médio cabe em algumas centenas de linhas. No modo monitor, registro que não mudou não é entregue nem cobrado. Use *Maximum cost per run* para pôr um teto.</p>
+<h3>Limites</h3>
+<p>Só medicamentos com número de registro: produtos notificados (sem registro) ficam de fora e são contados no <code>RUN_STATS</code>. O vencimento vem em mês (AAAA-MM), como está no arquivo da Anvisa. Os dados são os do arquivo público, atualizado diariamente pela Anvisa; o Actor não consulta processos nem petições em andamento. A fonte traz a empresa detentora, não pessoa física, e o resultado não tem CPF, telefone nem e-mail. Ao republicar os dados, cite a Anvisa como fonte.</p></article></main>
+<footer>Dados públicos oficiais e de empresas. Sem dados pessoais. Execute na Apify, pague por uso. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

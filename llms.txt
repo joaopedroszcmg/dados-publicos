@@ -128,7 +128,7 @@ Give it companies (your company's own careers page, an ATS link or ats:company) 
 - Page: https://jplimpeza.com/en/actors/ats-jobs.html (Portuguese: https://jplimpeza.com/pt/actors/ats-jobs.html)
 - API (synchronous, returns the items): POST https://api.apify.com/v2/acts/joaocamargo~company-jobs-feed/run-sync-get-dataset-items with the JSON input in the body and an Apify token
 - MCP: https://mcp.apify.com/?actors=joaocamargo/company-jobs-feed
-- Example input: `{"companies":["greenhouse:stripe","https://jobs.lever.co/spotify","https://careers.smartrecruiters.com/BoschGroup"],"maxJobsPerCompany":10,"maxResults":30}`
+- Example input: `{"companies":["greenhouse:stripe","https://jobs.lever.co/palantir","https://careers.smartrecruiters.com/BoschGroup"],"maxJobsPerCompany":10,"maxResults":30}`
 
 ## E-commerce
 
@@ -172,6 +172,7 @@ Daily forecast by INE municipality code and hourly observations by station or pr
 - [How to get a list of newly incorporated UK companies by industry (no API key)](https://jplimpeza.com/en/guides/empresas-novas-reino-unido-en.html): Pull every UK company incorporated since a date for a SIC code from Companies House, with status, type, SIC and registered office, in one table. No Companies House account or API key.
 - [How to get Brazil's open IT tenders every day (no code)](https://jplimpeza.com/en/guides/licitacoes-ti-pncp-en.html): Track Brazilian public tenders for laptops, servers and software on PNCP and receive only new calls, with line items and values.
 - [How to track competitor Shopify prices and stock every day (no code)](https://jplimpeza.com/en/guides/monitor-precos-shopify-en.html): Get only what changed in the Shopify stores you watch: price drops and increases, new products, back in stock and sold out.
+- [How to list Brazilian drug registrations (Anvisa) that expire in the coming months, in a spreadsheet](https://jplimpeza.com/en/guides/registros-anvisa-vencimento-en.html): Anvisa drug registrations by company, active ingredient or therapeutic class, with expiry month and status, from the official open-data file to Excel or Google Sheets. No code.
 - [How to get a daily list of new jobs from your target companies (no code)](https://jplimpeza.com/en/guides/vagas-empresas-alvo-en.html): Watch the career sites of the companies you care about, whether they use Greenhouse, Lever, Workday or 14 other ATS, and get only the new jobs each morning.
 
 ## Optional

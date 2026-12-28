@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to export every job from a Workday career site to a spreadsheet (no code)</title><meta name="description" content="Paste a myworkdayjobs.com link and get every open job as rows in Sheets or Excel, with location, posting date and apply link, and only new jobs on later runs.">
+<link rel="canonical" href="https://jplimpeza.com/en/guides/vagas-workday-planilha-en.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/vagas-workday-planilha-en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/vagas-workday-planilha.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/vagas-workday-planilha-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../en/">Camargo Data</a>
+<nav class="nav" aria-label="Navigation"><a href="../../en/#catalogo">Catalogue</a><a href="../../en/#guias">Guides</a><a class="lang" href="../../pt/guias/vagas-workday-planilha.html" hreflang="pt">Português</a></nav></header>
+<main><article class="prose"><h1>How to export every job from a Workday career site to a spreadsheet (no code)</h1><h3>The problem</h3>
+<p>Many large employers run their careers page on Workday. You recognise it by the address: <code>https://&lt;company&gt;.wd5.myworkdayjobs.com/&lt;site&gt;</code>. The page loads 20 jobs at a time, has no export button and changes every day. If you recruit for that company, sell to it or track its hiring, copying jobs by hand does not scale past one company.</p>
+<h3>The solution in five minutes</h3>
+<p>The <a href="https://jplimpeza.com/en/actors/ats-jobs.html">Career site jobs feed</a> reads the public job list behind the Workday page and returns every job as a flat row. It runs on the <a href="https://apify.com/joaocamargo/company-jobs-feed">Apify Store</a>.</p>
+<ol>
+<li>Open the company's careers page and copy the address up to the site name, for example <code>https://nvidia.wd5.myworkdayjobs.com/External</code>. The <code>wd5</code> part and the site name (<code>External</code>) change from company to company, so copy them as they are.</li>
+<li>Open the Actor, click <strong>Try for free</strong> and paste the address in <strong>Companies</strong>. You can add several companies, one per line, including companies on other systems (Greenhouse, Lever and 18 more):</li>
+</ol>
+<pre><code>{ &quot;companies&quot;: [&quot;https://nvidia.wd5.myworkdayjobs.com/External&quot;], &quot;maxJobsPerCompany&quot;: 500 }</code></pre>
+<ol>
+<li>Run it. Export the result as CSV or Excel, or send it to Google Sheets from <strong>Integrations</strong>.</li>
+</ol>
+<h3>What each row contains</h3>
+<p>Company, job title, location, remote flag, posting date, job link and apply link. Turn on <strong>Include full job description</strong> to also get the description text, country, employment type (full time, part time) and, when the text has one, the salary range.</p>
+<h3>Useful variations</h3>
+<ul>
+<li><strong>Only some roles:</strong> <code>&quot;keywords&quot;: [&quot;engineer&quot;, &quot;data&quot;]</code> and <code>&quot;excludeKeywords&quot;: [&quot;intern&quot;]</code>.</li>
+<li><strong>One city or country:</strong> <code>&quot;locations&quot;: [&quot;Austin&quot;, &quot;Germany&quot;]</code>.</li>
+<li><strong>Only fresh jobs:</strong> <code>&quot;postedWithinDays&quot;: 7</code>.</li>
+<li><strong>Daily feed of new jobs:</strong> add <code>&quot;onlyNew&quot;: true</code> and a <code>&quot;monitorId&quot;</code>, then schedule a daily run in <strong>Schedules</strong>. The first run records the current jobs; later runs deliver only new ones. With <code>&quot;reportClosed&quot;: true</code> you also see jobs that disappeared.</li>
+</ul>
+<h3>Limits</h3>
+<ul>
+<li>Workday limits fast requests, so the Actor reads the list slowly, 20 jobs per page with a pause. A company with thousands of jobs takes a few minutes. Use keywords or <code>maxJobsPerCompany</code> to go faster.</li>
+<li>Without the full description, the posting date comes from Workday's &quot;Posted 3 days ago&quot; label, so it is accurate to the day, and &quot;30+ days&quot; is shown as 30 days.</li>
+<li>Public career sites only. It does not log in, apply or read internal portals, and it returns no recruiter names or contact details.</li>
+</ul>
+<h3>What it costs</h3>
+<p>US$1 per 1,000 jobs delivered, plus a small start fee, before Apify plan discounts. In monitor mode you pay only for new jobs.</p>
+<p><a href="https://apify.com/joaocamargo/company-jobs-feed">Open the Actor on the Apify Store</a> · <a href="https://jplimpeza.com/en/actors/ats-jobs.html">See the Actor page</a></p></article></main>
+<footer>Official public and company data. No personal data. Run on Apify, pay per use. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>

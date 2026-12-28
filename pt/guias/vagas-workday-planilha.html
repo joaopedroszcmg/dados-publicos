@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como exportar todas as vagas de um site Workday para planilha (sem programar)</title><meta name="description" content="Cole um link myworkdayjobs.com e receba todas as vagas abertas em linhas no Sheets ou no Excel, com local, data e link, e só as vagas novas nas próximas execuções.">
+<link rel="canonical" href="https://jplimpeza.com/pt/guias/vagas-workday-planilha.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jplimpeza.com/pt/guias/vagas-workday-planilha.html">
+<link rel="alternate" hreflang="en" href="https://jplimpeza.com/en/guides/vagas-workday-planilha-en.html"><link rel="alternate" hreflang="x-default" href="https://jplimpeza.com/en/guides/vagas-workday-planilha-en.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="icon" href="../../assets/icons/favicon.png">
+</head><body><div class="wrap">
+<header class="top"><a class="brand" href="../../pt/">Camargo Data</a>
+<nav class="nav" aria-label="Navegação"><a href="../../pt/#catalogo">Catálogo</a><a href="../../pt/#guias">Guias</a><a class="lang" href="../../en/guides/vagas-workday-planilha-en.html" hreflang="en">English</a></nav></header>
+<main><article class="prose"><h1>Como exportar todas as vagas de um site Workday para planilha (sem programar)</h1><h3>O problema</h3>
+<p>Muitas grandes empresas usam o Workday no site de carreiras. Dá para reconhecer pelo endereço: <code>https://&lt;empresa&gt;.wd5.myworkdayjobs.com/&lt;site&gt;</code>. A página carrega 20 vagas por vez, não tem botão de exportar e muda todo dia. Se você recruta para essa empresa, vende para ela ou acompanha as contratações dela, copiar vaga por vaga não funciona com mais de uma empresa.</p>
+<h3>A solução em cinco minutos</h3>
+<p>O <a href="https://jplimpeza.com/pt/actors/ats-jobs.html">Vagas dos sites de carreira</a> lê a lista pública de vagas por trás da página do Workday e devolve cada vaga numa linha. Ele roda na <a href="https://apify.com/joaocamargo/company-jobs-feed">Apify Store</a>.</p>
+<ol>
+<li>Abra o site de carreiras da empresa e copie o endereço até o nome do site, por exemplo <code>https://nvidia.wd5.myworkdayjobs.com/External</code>. A parte <code>wd5</code> e o nome do site (<code>External</code>) mudam de empresa para empresa, então copie como estão.</li>
+<li>Abra o Actor, clique em <strong>Try for free</strong> e cole o endereço em <strong>Companies</strong>. Dá para pôr várias empresas, uma por linha, inclusive de outros sistemas (Greenhouse, Lever e mais 18):</li>
+</ol>
+<pre><code>{ &quot;companies&quot;: [&quot;https://nvidia.wd5.myworkdayjobs.com/External&quot;], &quot;maxJobsPerCompany&quot;: 500 }</code></pre>
+<ol>
+<li>Rode. Exporte o resultado em CSV ou Excel, ou mande para o Google Sheets em <strong>Integrations</strong>.</li>
+</ol>
+<h3>O que vem em cada linha</h3>
+<p>Empresa, título da vaga, local, se é remota, data de publicação, link da vaga e link de candidatura. Ligue <strong>Include full job description</strong> para receber também o texto da vaga, o país, o tipo de contratação (tempo integral, meio período) e, quando o texto traz, a faixa salarial.</p>
+<h3>Variações úteis</h3>
+<ul>
+<li><strong>Só alguns cargos:</strong> <code>&quot;keywords&quot;: [&quot;engineer&quot;, &quot;data&quot;]</code> e <code>&quot;excludeKeywords&quot;: [&quot;intern&quot;]</code>.</li>
+<li><strong>Uma cidade ou um país:</strong> <code>&quot;locations&quot;: [&quot;São Paulo&quot;, &quot;Brazil&quot;]</code>.</li>
+<li><strong>Só vagas recentes:</strong> <code>&quot;postedWithinDays&quot;: 7</code>.</li>
+<li><strong>Lista diária de vagas novas:</strong> acrescente <code>&quot;onlyNew&quot;: true</code> e um <code>&quot;monitorId&quot;</code> e agende uma execução por dia em <strong>Schedules</strong>. A primeira execução guarda as vagas atuais; as seguintes entregam só as novas. Com <code>&quot;reportClosed&quot;: true</code> você vê também as vagas que saíram do ar.</li>
+</ul>
+<h3>Limites</h3>
+<ul>
+<li>O Workday limita pedidos rápidos, então o Actor lê a lista devagar, 20 vagas por página com uma pausa. Uma empresa com milhares de vagas leva alguns minutos. Use palavras-chave ou <code>maxJobsPerCompany</code> para ir mais rápido.</li>
+<li>Sem a descrição completa, a data de publicação vem do rótulo &quot;Posted 3 days ago&quot; do Workday: é precisa ao dia, e &quot;30+ days&quot; aparece como 30 dias.</li>
+<li>Só sites de carreira públicos. Não faz login, não se candidata, não lê portais internos e não devolve nome nem contato de recrutador.</li>
+</ul>
+<h3>Quanto custa</h3>
+<p>US$1 por 1.000 vagas entregues, mais uma pequena taxa de início, antes dos descontos do plano da Apify. No modo monitor você paga só pelas vagas novas.</p>
+<p><a href="https://apify.com/joaocamargo/company-jobs-feed">Abrir o Actor na Apify Store</a> · <a href="https://jplimpeza.com/pt/actors/ats-jobs.html">Ver a página do Actor</a></p></article></main>
+<footer>Dados públicos oficiais e de empresas. Sem dados pessoais. Execute na Apify, pague por uso. <a href="https://apify.com/joaocamargo">Apify Store</a></footer>
+</div></body></html>
